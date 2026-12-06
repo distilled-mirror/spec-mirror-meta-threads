@@ -46,7 +46,7 @@ This endpoint also uses these [common parameters](#common-parameters): `access_t
 | `is_ghost_post`&lt;br&gt;&lt;br&gt;Boolean | **Optional.**  &lt;br&gt;Whether the post is a ghost post.&lt;br&gt;&lt;br&gt;**Values:** `true`, `false` |
 | `enable_reply_approvals`&lt;br&gt;&lt;br&gt;Boolean | **Optional.**  &lt;br&gt;Whether the post should have reply approvals enabled.&lt;br&gt;&lt;br&gt;**Values:** `true`, `false` |
 | `crossreshare_to_ig`&lt;br&gt;&lt;br&gt;Boolean | **Optional.**  &lt;br&gt;Cross-shares a Threads post to a linked Instagram account as a Story when set to `true`.  &lt;br&gt;**Values:** `true`, `false` *(default)* |
-| `crossreshare_to_ig_dark_mode`&lt;br&gt;&lt;br&gt;Boolean | **Optional.**  &lt;br&gt;Cross-shares a Threads post to a linked Instagram account as a Story in dark mode when set to `true`.  &lt;br&gt;**Values:** `true`, `false` *(default)* |
+| `crossreshare_to_ig_dark_mode`&lt;br&gt;&lt;br&gt;Boolean | **Optional.**  &lt;br&gt;Set to `true` to use dark mode for the Story. This parameter does not enable sharing. For dark mode, set both `crossreshare_to_ig` and `crossreshare_to_ig_dark_mode` to `true` on the same request.  &lt;br&gt;**Values:** `true`, `false` *(default)* |
 | `location_id`&lt;br&gt;&lt;br&gt;numeric string | **Optional.**  &lt;br&gt;The ID of the location to tag.  &lt;br&gt;**Note:** Use the [`GET /location_search`](https://developers.facebook.com/documentation/threads/reference/location-search) endpoint to find location IDs. |
 
 ## `POST /&#123;threads-user-id&#125;/threads_publish`

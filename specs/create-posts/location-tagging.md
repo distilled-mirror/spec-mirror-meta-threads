@@ -16,23 +16,17 @@ If your app has not been approved for advanced access for the `threads_content_p
 
 ## Search
 
-You can search for locations by sending a request to the [`GET /location_search` endpoint](https://developers.facebook.com/documentation/threads/reference/location-search). Include the parameter(s) from one of the following options in your request:
+Use [`GET /location_search`](https://developers.facebook.com/documentation/threads/reference/location-search) to find locations by text or coordinates. Provide `q` for a text search or both `latitude` and `longitude` for a coordinate search. You can also combine all three parameters.
 
-* `q` — A query to search for locations by.  
-or
-* `latitude` — The latitude of a location.
-* `longitude` — The longitude of a location.
-
-At least one of the above parameter options must be provided in the request. All three can be used together.
-
-**Note:** If your app has not been approved for the `threads_location_tagging` permission, the endpoint searches only the query &quot;Menlo Park&quot;. After approval, all queries are searchable.
+**Note:** With standard access to `threads_location_tagging`, the endpoint searches for &quot;Menlo Park&quot; instead of using the submitted query or coordinates. With advanced access, it uses the search parameters you send.
 
 ### Example request with query
 
 ```bash
 curl -i -G \
   &quot;https://graph.threads.com/v1.0/location_search?access_token=&lt;ACCESS_TOKEN&gt;&quot; \
-  --data-urlencode &quot;q=some place&quot;
+  --data-urlencode &quot;q=some place&quot; \
+  -d &quot;fields=id,name,address,city,country,latitude,longitude,postal_code&quot;
 ```
 
 ### Example request with latitude and longitude
@@ -41,7 +35,8 @@ curl -i -G \
 curl -i -G \
   &quot;https://graph.threads.com/v1.0/location_search?access_token=&lt;ACCESS_TOKEN&gt;&quot; \
   -d &quot;latitude=12.3456&quot; \
-  -d &quot;longitude=12.3456&quot;
+  -d &quot;longitude=12.3456&quot; \
+  -d &quot;fields=id,name,address,city,country,latitude,longitude,postal_code&quot;
 ```
 
 ### Example response
@@ -50,7 +45,7 @@ curl -i -G \
 &#123;
   &quot;data&quot;: [
     &#123;
-      &quot;id&quot;: 12345,
+      &quot;id&quot;: &quot;12345&quot;,
       &quot;name&quot;: &quot;Facebook Headquarters&quot;,
       &quot;address&quot;: &quot;1 Hacker Way&quot;,
       &quot;city&quot;: &quot;Menlo Park&quot;,
@@ -58,13 +53,12 @@ curl -i -G \
       &quot;latitude&quot;: 37.48375115774628,
       &quot;longitude&quot;: -122.14892131843617,
       &quot;postal_code&quot;: &quot;94025&quot;
-    &#125;,
-    ...
+    &#125;
   ]
 &#125;
 ```
 
-The requests above return a list of locations based on the search parameters. The `location_search` response is not paginated.
+Location IDs are returned as strings. If you omit `fields`, the response includes `id` and `name` by default. The `location_search` response is not paginated.
 
 ## Tagging
 
