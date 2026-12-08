@@ -12,6 +12,8 @@ If you are able to create a container for a video but the `POST /&#123;threads-u
 * `IN_PROGRESS` — The container is still in the publishing process.
 * `PUBLISHED` — The container&#039;s media object has been published.
 
+If the status is `PUBLISHED`, the post has already been published. Sending the `POST /&#123;threads-user-id&#125;/threads_publish` request again with the same `creation_id` doesn&#039;t publish it again. Instead, it returns the ID of the existing post.
+
 In case of an error, the endpoint returns one of the following error messages:
 
 * `FAILED_DOWNLOADING_VIDEO`
