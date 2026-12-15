@@ -15,11 +15,11 @@ If your app has not been approved for advanced access for the `threads_content_p
 
 ## Publishing
 
-You can quote another post when making a request to the `POST /threads` endpoint to [create a media object](https://developers.facebook.com/documentation/threads/posts#step-1-create-a-threads-media-container). Make sure to include the following parameter with your API request:
+To quote a post when you [create a media container](https://developers.facebook.com/documentation/threads/posts#step-1-create-a-threads-media-container) with `POST /threads`, set `quote_post_id` to the ID of the post you want to quote.
 
-* `quote_post_id` — ID of another post that you want to quote.
+For a text post, you can alternatively quote a post by setting `link_attachment` to the post’s permalink or share link.
 
-You can also quote a post with a link to it. For a text post, set the `link_attachment` parameter to the post&#039;s link, such as `https://www.threads.com/&#064;&#123;username&#125;/post/&#123;shortcode&#125;`, and the post is quoted, as in the Threads app. Quoting works the same either way: if the post can&#039;t be found, or its owner has a private profile, the request fails. If the request also sets `quote_post_id`, that post is quoted and the link is ignored. A short `threads.com/share/` link to a post works the same way.
+If you set both `quote_post_id` and `link_attachment`, `quote_post_id` takes precedence over a Threads post link. The request fails if the post you want to quote doesn’t exist or you can’t quote it.
 
 ### Example request
 

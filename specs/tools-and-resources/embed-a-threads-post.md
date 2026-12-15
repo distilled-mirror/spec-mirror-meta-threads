@@ -53,6 +53,12 @@ Embed a post:
 curl -s -X GET &quot;https://graph.threads.com/v1.0/oembed?url=https://www.threads.com/&#064;meta/post/DDzbnVKx57R&quot;
 ```
 
+Embed a post using its share link. In the Threads app, open the post’s three-dot menu and select **Copy link**.
+
+```bash
+curl -s -X GET &quot;https://graph.threads.com/v1.0/oembed?url=https://www.threads.com/share/NTMbbBtgS&quot;
+```
+
 Embed a profile:
 
 ```bash
@@ -87,6 +93,12 @@ https://www.threads.com/&#064;&#123;username&#125;/post/&#123;media-shortcode&#1
 ```
 https://www.threads.com/t/&#123;media-shortcode&#125;/
 ```
+
+```
+https://www.threads.com/share/&#123;share-code&#125;/
+```
+
+A share link must point to a public post that can be embedded. Share links have the same limitations as post permalinks.
 
 To embed a profile, use the following URL format:
 

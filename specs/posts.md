@@ -307,7 +307,7 @@ If no `link_attachment` parameter is provided, then the first link made in a tex
 
 * This feature is only available for text-only posts. It does not work with image, video, or carousel posts.
 * The number of links is restricted to 5 or fewer.
-* A link to another Threads post, such as `https://www.threads.com/&#064;&#123;username&#125;/post/&#123;shortcode&#125;`, is not attached as a link preview. As in the Threads app, the post is [quoted](https://developers.facebook.com/documentation/threads/posts/quote-posts) instead. If the post can&#039;t be found, or its owner has a private profile, the request fails the same way a `quote_post_id` for that post does. If the request also sets `quote_post_id`, that post is quoted and the link is ignored. A short `threads.com/share/` link to a post is quoted the same way.
+* Use a Threads post link in `link_attachment` to [quote the linked post](https://developers.facebook.com/documentation/threads/posts/quote-posts) instead of showing a link preview.
 
 **Warning:** Since December 22, 2025, Threads posts containing more than 5 links fail to post during the media creation step (`POST /&#123;threads-user-id&#125;/threads`) with the error code: `THREADS_API__LINK_LIMIT_EXCEEDED`.
 
