@@ -204,6 +204,7 @@ curl -s -X GET \
 
 ### Other limitations
 
+* Starting March 22, 2027, only public 18+ profiles will be able to use the Threads API.
 * Text posts are limited to 500 characters.
 * Carousel posts must have a maximum of 20 children and a minimum of 2 children.
 * For additional limitations, refer to each endpoint&#039;s reference.
